@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'iphone-gang-offline-v1';
+const CACHE = 'iphone-gang-offline-v2';
 const BASE = new URL('./', self.location.href);
 const FILES = ['index.html', 'league.js', 'ui.js', 'pwa.js', 'league-crown.png',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
