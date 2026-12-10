@@ -31,10 +31,16 @@ function badge(name) {
 function home() {
   root.className='home';
   root.innerHTML='<div class="homeHeading">'+brand+'<div class="row"><h1>My leagues</h1><button id="plus" class="plus" aria-label="Create league">+</button></div></div><section class="sheet homeSheet">'+
-    (leagues.length?leagues.map((l,i)=>'<button class="leagueCard '+(i===0?'featured':'')+'" data-league="'+i+'"><span class="leagueName">'+esc(l.name)+'</span><small>'+l.groups.reduce((n,g)=>n+g.teams.length,0)+' teams · '+(l.groups.length>1?l.groups.length+' groups':'Single table')+'</small><span class="openLeague">Open league →</span></button>').join(''):'<div class="empty"><h2>Your next league starts here</h2><p>Add your players or teams, generate fixtures, and start scoring.</p></div>')+
+    (leagues.length?leagues.map((l,i)=>'<div class="leagueEntry"><button class="leagueCard '+(i===0?'featured':'')+'" data-league="'+i+'"><span class="leagueName">'+esc(l.name)+'</span><small>'+l.groups.reduce((n,g)=>n+g.teams.length,0)+' teams · '+(l.groups.length>1?l.groups.length+' groups':'Single table')+'</small><span class="openLeague">Open league →</span></button><button type="button" class="deleteLeague" data-delete-league="'+i+'" aria-label="Delete '+esc(l.name)+'">Delete</button></div>').join(''):'<div class="empty"><h2>Your next league starts here</h2><p>Add your players or teams, generate fixtures, and start scoring.</p></div>')+
     '<button id="new" class="primary wide">Create league</button></section>'+navigation('Leagues');
   root.querySelector('#new').onclick=setup;root.querySelector('#plus').onclick=setup;
   root.querySelectorAll('[data-league]').forEach(b=>b.onclick=()=>{index=Number(b.dataset.league);group=0;matchday=0;tab='Fixtures';detail();window.scrollTo(0,0);});
+  root.querySelectorAll('[data-delete-league]').forEach(b=>b.onclick=()=>{
+    const leagueIndex=Number(b.dataset.deleteLeague), league=leagues[leagueIndex];
+    if(!league||!window.confirm('Delete “'+league.name+'”? This will permanently remove the league, its fixtures, and all saved results.'))return;
+    const next=leagues.filter((_,i)=>i!==leagueIndex);
+    if(save(next))home();
+  });
   bindNavigation();
 }
 function setup() {
